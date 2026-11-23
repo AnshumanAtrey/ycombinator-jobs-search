@@ -109,6 +109,7 @@ Nothing is required. Type a job title and press Start, or press Start with the f
 | Only with equity (`withEquity`) | Keeps the jobs that show an equity range |
 | Visa terms (`visa`) | will-sponsor, not-required or us-only |
 | Number of jobs (`maxJobs`) | How many, newest first: 100 by default, 0 for every match |
+| Only new jobs (`onlyNewJobs`) | On: a run again returns only jobs no earlier run of it delivered, so a schedule never gets or pays for a job twice. Off by default |
 | Full details (`includeDetails`) | Adds the description as text and HTML, whether the job offers equity, and the city, state and country of its first place, at the same price |
 | Leave out words (`excludeTerms`) | Drops jobs whose title has these words, such as senior or intern |
 | Job type (`employmentType`) | full-time, contract or intern |
@@ -293,6 +294,7 @@ Y Combinator Jobs Scraper reads public job postings, the pages any visitor sees 
 - Minimum pay compares jobs paid in US dollars only; there is no currency conversion.
 - A job posted twice by one company with the same title at the same place is delivered once, the newest.
 - YC numbers its jobs in posting order, and this actor opens the jobs that can match in that order. Every open job since 2021 follows it; 5 of the 6,189 open on 2026-11-10, posted in 2019 and 2020, are a few days to months out of order, so a search reaching back to 2020 can keep one and leave out the other where Number of jobs (`maxJobs`) cuts.
+- YC limits how fast one address may read it (HTTP 429), and Apify's shared addresses reach that limit. On Apify a run moves to Apify Proxy by itself at the first 429, at our cost, and its message says so.
 - Applying to a job takes a YC account; the actor never signs in.
 
 ## Who maintains it?

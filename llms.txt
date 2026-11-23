@@ -41,6 +41,7 @@ Source: https://github.com/AnshumanAtrey/ycombinator-jobs-search
 - Only with equity (withEquity): keeps the jobs that show an equity range.
 - Visa terms (visa): will-sponsor, not-required or us-only.
 - Number of jobs (maxJobs): 100 by default, 0 for every match.
+- Only new jobs (onlyNewJobs): on, a run again returns only jobs no earlier run of it delivered, so a schedule never pays for a job twice.
 - Full details (includeDetails): adds the description as text and HTML, equity offered, and the city, state and country.
 - Leave out words (excludeTerms): drops jobs whose title has these words.
 - Job type (employmentType): full-time, contract or intern.
