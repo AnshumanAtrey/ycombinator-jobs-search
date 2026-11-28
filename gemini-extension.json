@@ -1,0 +1,21 @@
+{
+  "name": "ycombinator-jobs-search",
+  "version": "1.0.0",
+  "description": "Search every open job at YC startups on Work at a Startup by title, batch, place and pay. Get salary, equity, visa terms and the exact posting date.",
+  "mcpServers": {
+    "ycombinator-jobs-search": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/ycombinator-jobs-search",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}
