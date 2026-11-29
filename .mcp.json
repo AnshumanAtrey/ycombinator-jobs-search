@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ycombinator-jobs-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=anshumanatrey/ycombinator-jobs-search"
+    }
+  }
+}

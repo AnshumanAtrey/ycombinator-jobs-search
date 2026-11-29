@@ -1,0 +1,13 @@
+{
+  "name": "ycombinator-jobs-search",
+  "displayName": "Y Combinator Jobs Scraper & API - Work at a Startup, YC Jobs",
+  "description": "Search every open job at YC startups on Work at a Startup by title, batch, place and pay. Get salary, equity, visa terms and the exact posting date.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "homepage": "https://apify.com/anshumanatrey/ycombinator-jobs-search",
+  "repository": "https://github.com/AnshumanAtrey/ycombinator-jobs-search",
+  "license": "MIT"
+}

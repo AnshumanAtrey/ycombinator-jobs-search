@@ -1,0 +1,14 @@
+{
+  "name": "ycombinator-jobs-search",
+  "owner": {
+    "name": "Anshuman Atrey",
+    "url": "https://apify.com/anshumanatrey"
+  },
+  "plugins": [
+    {
+      "name": "ycombinator-jobs-search",
+      "source": "./",
+      "description": "Search every open job at YC startups on Work at a Startup by title, batch, place and pay. Get salary, equity, visa terms and the exact posting date."
+    }
+  ]
+}
