@@ -235,7 +235,7 @@ Full details add `description`, `descriptionHtml`, `offersEquity`, `city`, `regi
 
 ## How fast is it?
 
-About 40 seconds at the default 1 GB. Measured on Apify on 2026-11-10 (build 1.0.2): the form as it opens (100 newest jobs) took 39 s and 1,612 calls; software engineer 47 s; founding engineer in San Francisco 41 s; 50 sales jobs in New York with full details 45 s; every YC filter at once 41 s; 1,000 jobs 78 s; and every open job, 6,189 of them, 279 s (22 jobs a second, 217 MB of memory). A word searched in descriptions takes longer, since each job that can match is opened: rust took 97 s and 2,806 calls for 12 jobs. Most of a run is reading 1,500 company job lists, 32 at a time, which is CPU-bound: at 512 MB the same searches took 61 to 94 s for 11% less cost, and at 2 GB software engineer took 21 s for two start events.
+About 40 seconds at the default 1 GB: software engineer in the last 30 days read all 6,366 open jobs in 33 s on 2026-12-26 (build 1.0.18, run IFjdTtZpzjvCTRkQz). Measured on Apify on 2026-11-10 (build 1.0.2): the form as it opens (100 newest jobs) took 39 s and 1,612 calls; software engineer 47 s; founding engineer in San Francisco 41 s; 50 sales jobs in New York with full details 45 s; every YC filter at once 41 s; 1,000 jobs 78 s; and every open job, 6,189 of them, 279 s (22 jobs a second, 217 MB of memory). A word searched in descriptions takes longer, since each job that can match is opened: rust took 97 s and 2,806 calls for 12 jobs. Most of a run is reading 1,500 company job lists, 32 at a time, which is CPU-bound: at 512 MB the same searches took 61 to 94 s for 11% less cost, and at 2 GB software engineer took 21 s for two start events.
 
 ## Common questions
 
@@ -340,7 +340,7 @@ Y Combinator Jobs Scraper reads public job postings, the pages any visitor sees 
 - Minimum pay compares jobs paid in US dollars only; there is no currency conversion.
 - A job posted twice by one company with the same title at the same place is delivered once, the newest.
 - YC numbers its jobs in posting order, and this actor opens the jobs that can match in that order. Every open job since 2021 follows it; 5 of the 6,189 open on 2026-11-10, posted in 2019 and 2020, are a few days to months out of order, so a search reaching back to 2020 can keep one and leave out the other where Number of jobs (`maxJobs`) cuts.
-- YC limits how fast one address may read it (HTTP 429), and Apify's shared addresses reach that limit. On Apify a run moves to Apify Proxy by itself at the first 429, at our cost, and its message says so.
+- YC answers one address about 60 times a minute (HTTP 429 after that), so the job lists are read on Work at a Startup, YC's own job site, and ycombinator.com only for the jobs that can match. The two sites listed the same 6,366 jobs on 2026-12-26; each run compares a few companies on both and reads every list on ycombinator.com if they differ. On Apify a run moves to Apify Proxy by itself at the first 429, at our cost, and its message says so.
 - Applying to a job takes a YC account; the actor never signs in.
 
 ## Who maintains it?
